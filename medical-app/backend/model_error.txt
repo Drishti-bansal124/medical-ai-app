@@ -1,0 +1,37 @@
+Error type: <class 'ValueError'>
+Error: Layer "dense" expects 1 input(s), but it received 2 input tensors. Inputs received: [<KerasTensor shape=(None, 7, 7, 1280), dtype=float32, sparse=False, ragged=False, name=keras_tensor_643>, <KerasTensor shape=(None, 7, 7, 1280), dtype=float32, sparse=False, ragged=False, name=keras_tensor_644>]
+Traceback (most recent call last):
+  File "C:\Users\divyanjali\Medical Web App UI Design\medical-app\backend\app.py", line 65, in <module>
+    subtype_model = tf.keras.models.load_model(SUBTYPE_MODEL_PATH, compile=False)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\divyanjali\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\saving\saving_api.py", line 189, in load_model
+    return saving_lib.load_model(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\divyanjali\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\saving\saving_lib.py", line 365, in load_model
+    return _load_model_from_fileobj(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\divyanjali\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\saving\saving_lib.py", line 442, in _load_model_from_fileobj
+    model = _model_from_config(
+            ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\divyanjali\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\saving\saving_lib.py", line 431, in _model_from_config
+    model = deserialize_keras_object(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\divyanjali\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\saving\serialization_lib.py", line 733, in deserialize_keras_object
+    instance = cls.from_config(inner_config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\divyanjali\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\models\sequential.py", line 375, in from_config
+    model.add(layer)
+  File "C:\Users\divyanjali\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\models\sequential.py", line 122, in add
+    self._maybe_rebuild()
+  File "C:\Users\divyanjali\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\models\sequential.py", line 149, in _maybe_rebuild
+    self.build(input_shape)
+  File "C:\Users\divyanjali\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\layers\layer.py", line 232, in build_wrapper
+    original_build_method(*args, **kwargs)
+  File "C:\Users\divyanjali\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\models\sequential.py", line 195, in build
+    x = layer(x)
+        ^^^^^^^^
+  File "C:\Users\divyanjali\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\utils\traceback_utils.py", line 122, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "C:\Users\divyanjali\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\layers\input_spec.py", line 161, in assert_input_compatibility
+    raise ValueError(
+ValueError: Layer "dense" expects 1 input(s), but it received 2 input tensors. Inputs received: [<KerasTensor shape=(None, 7, 7, 1280), dtype=float32, sparse=False, ragged=False, name=keras_tensor_643>, <KerasTensor shape=(None, 7, 7, 1280), dtype=float32, sparse=False, ragged=False, name=keras_tensor_644>]
