@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: medical-ai-backend
+    env: python
+    region: ohio
+    plan: free
+    buildCommand: pip install -r medical-app/backend/requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --app-dir medical-app/backend
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0

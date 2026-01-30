@@ -27,8 +27,17 @@ export async function predictRisk(imageSource: File | string, fileName?: string)
         formData.append('file', imageSource);
     }
 
+    const baseUrl = import.meta.env.VITE_API_URL || '';
+    // If VITE_API_URL is set (Production), use it. 
+    // If not (Development), use empty string which lets Vite proxy handle '/api'
+
+    // NOTE: In production, the backend URL likely doesn't have the /api prefix unless you set it that way. 
+    // But our Vite proxy maps /api -> /. So we should construct the url carefully.
+
+    const url = baseUrl ? `${baseUrl}/predict-risk` : '/api/predict-risk';
+
     try {
-        const response = await fetch('/api/predict-risk', {
+        const response = await fetch(url, {
             method: 'POST',
             body: formData,
         });
